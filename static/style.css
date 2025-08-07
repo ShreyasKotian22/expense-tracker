@@ -1,0 +1,417 @@
+@import url('https://fonts.cdnfonts.com/css/sf-pro-display');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'SF Pro Display', sans-serif;
+  background: #f9f9f9;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Page container fills viewport minus nav */
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 20px;
+  overflow-y: auto;   /* scroll only if content too big */
+}
+
+/* Headings */
+h1, h2, h3 {
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+/* Inputs */
+input, button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* Button */
+button {
+  background: linear-gradient(90deg, #0055ff, #00bbff);
+  color: white;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  opacity: 0.9;
+}
+
+/* Avatar */
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Card (dashboard total spent) */
+.card {
+  background: linear-gradient(120deg, #0055ff, #00bbff);
+  padding: 20px;
+  border-radius: 18px;
+  color: white;
+  margin: 20px 0;
+  text-align: center;
+}
+.card h1 {
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+/* Recent Activities */
+ul {
+  list-style: none;
+  margin-top: 10px;
+  flex: 1;
+}
+ul li {
+  background: white;
+  border-radius: 15px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Bottom Navigation bar */
+.nav {
+  height: 60px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: white;
+  border-top: 1px solid #ddd;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #444;
+  font-size: 13px;
+  text-align: center;
+  flex: 1;
+}
+
+/* Floating add button in center */
+.nav a.add-btn {
+  position: relative;
+  top: -25px;
+  background: linear-gradient(90deg, #0055ff, #00bbff);
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Small screen adjustments */
+@media (max-width: 600px) {
+  .card h1 {
+    font-size: 22px;
+  }
+  input, button {
+    font-size: 15px;
+    padding: 12px;
+  }
+  ul li {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .avatar {
+    width: 38px;
+    height: 38px;
+  }
+}
+/* Welcome Row */
+.welcome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.welcome-text .sub {
+  font-size: 13px;   /* smaller */
+  font-weight: normal;  /* no bold */
+  color: #666;
+  margin: 0;
+}
+
+.welcome-text .name {
+  font-size: 16px;   /* slightly bigger */
+  font-weight: bold; /* bold */
+  margin: 2px 0 0 0;
+}
+
+/* Bigger Card with Dark Blue Gradient */
+.card {
+  background: linear-gradient(135deg, #002855, #0055ff);
+  padding: 25px;
+  border-radius: 18px;
+  color: white;
+  margin: 20px 0;
+  text-align: center;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-title {
+  font-size: 16px;
+  opacity: 0.85;
+}
+.card h1 {
+  font-size: 32px;
+  margin: 10px 0;
+}
+.card-sub {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 15px;
+}
+
+/* Extra abstract stats inside card */
+.card-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: auto;
+}
+.card-stats div {
+  background: rgba(255,255,255,0.1);
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.card-stats h3 {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.card-stats p {
+  font-size: 14px;
+  font-weight: bold;
+}
+/* Debit Card Style */
+.debit-card {
+  position: relative;
+  background: linear-gradient(140deg, #1A466D, #135577, #176D7C);
+  border-radius: 20px;
+  color: white;
+  width: 100%;
+  max-width: 350px;
+  height: 180px;   /* debit card size */
+  margin: 20px auto;
+  padding: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Abstract design inside card */
+.card-abstract {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+.card-abstract::after {
+  content: "";
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+}
+
+/* Card content */
+.card-content {
+  position: relative;
+  z-index: 2;
+}
+
+.card-title {
+  font-size: 14px;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.debit-card h1 {
+  font-size: 28px;
+  margin: 5px 0;
+}
+
+.card-sub {
+  font-size: 12px;
+  opacity: 0.7;
+}
+/* Move card closer to welcome */
+.move-up {
+  margin-top: 10px; /* less gap */
+}
+
+/* Font Awesome icons in nav */
+.nav i {
+  font-size: 18px;
+  display: block;
+  line-height: 1;       /* tighter spacing */
+  margin: 0;            /* remove extra space */
+}
+
+/* Center align nav items */
+/* Bottom Navigation bar */
+.nav {
+  height: 60px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: white;
+  border-top: 1px solid #ddd;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* Normal nav links */
+.nav a {
+  text-decoration: none;
+  color: #444;
+  font-size: 13px;
+  text-align: center;
+  flex: 1; /* stretch equally */
+}
+
+/* Floating Add Button in center */
+.nav a.add-btn {
+  flex: none;                /* don’t stretch */
+  position: relative;
+  top: -25px;
+  background: linear-gradient(90deg, #0055ff, #00bbff);
+  color: white;
+  font-size: 24px;
+  width: 60px;               /* equal width & height */
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  z-index: 2;                /* stays above bar */
+}
+/* Only normal nav icons, not the plus */
+.nav a:not(.add-btn) i {
+  margin-top: 6px; 
+}
+/* Page title */
+.page-title {
+  margin: 10px 0 20px;
+  font-weight: 600;
+  font-size: 20px;
+  color: #222;
+}
+
+/* Section subtitle */
+.section-title {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 15px 0 8px;
+  color: #555;
+}
+
+/* Expense Form */
+.expense-form input {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Split With list */
+/* Split With list */
+.split-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Each row */
+.split-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;        /* vertical center */
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  cursor: pointer;
+  overflow: hidden;           /* ✅ keeps children inside rounded box */
+}
+
+/* Checkbox */
+.split-item input[type="checkbox"] {
+  flex: 0 0 auto;
+  transform: scale(1.2);
+  margin: 0;
+}
+
+/* Avatar */
+.split-item .avatar {
+  flex: 0 0 36px;             /* ✅ fixed size box */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Name */
+.split-item span {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  color: #222;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+

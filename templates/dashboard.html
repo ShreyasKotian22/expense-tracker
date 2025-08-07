@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Dashboard</title>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Welcome Row -->
+    <div class="welcome">
+      <img src="{{ user.avatar }}" class="avatar">
+      <div class="welcome-text">
+        <p class="sub">Welcome back</p>
+        <p class="name">{{ user.name }}</p>
+      </div>
+    </div>
+
+    <!-- Card Section -->
+    <div class="card debit-card move-up">
+      <div class="card-abstract"></div>
+      <div class="card-content">
+        <p class="card-title">Total Balance</p>
+        <h1>₹{{ "%.2f"|format(total_spent) }}</h1>
+        <p class="card-sub">Household Expenses</p>
+      </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <h3>Recent Activities</h3>
+<ul>
+  {% for e in recent %}
+    {% set u = users | selectattr("id", "equalto", e.user_id) | first %}
+    <li>
+  <img src="{{ u.avatar }}" class="avatar">
+  <div>
+    <strong>{{ u.name }}</strong><br>
+    ₹{{ e.amount }} — {{ e.description }}<br>
+    <small style="color:#666;">{{ e.date }}</small>
+
+  </div>
+</li>
+
+
+  {% endfor %}
+</ul>
+  </div>
+
+  <!-- Bottom Navigation -->
+ <div class="nav">
+  <a href="{{ url_for('dashboard') }}">
+    <i class="fas fa-home"></i>
+    <span>Dashboard</span>
+  </a>
+  <a href="{{ url_for('add_expense') }}" class="add-btn"><i class="fas fa-plus"></i></a>
+  <a href="{{ url_for('summary') }}">
+    <i class="fas fa-chart-pie"></i>
+    <span>Summary</span>
+  </a>
+</div>
+</body>
+</html>

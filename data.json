@@ -1,0 +1,35 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "Shreyas",
+            "email": "shreyas@mail.com",
+            "password": "shreyas1234",
+            "avatar": "/static/images/Shreyas.jpeg"
+        },
+        {
+            "id": 2,
+            "name": "Priyal",
+            "email": "priyal@mail.com",
+            "password": "priyal1234",
+            "avatar": "/static/images/Priyal.jpeg"
+        },
+        {
+            "id": 3,
+            "name": "Deon",
+            "email": "deon@mail.com",
+            "password": "deon1234",
+            "avatar": "/static/images/Deon.jpeg"
+        },
+        {
+            "id": 4,
+            "name": "Rashu",
+            "email": "rashu@mail.com",
+            "password": "rashu1234",
+            "avatar": "/static/images/Rashu.jpeg"
+        }
+    ],
+    "expenses": [
+        
+    ]
+}

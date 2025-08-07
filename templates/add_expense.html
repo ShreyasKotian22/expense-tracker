@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  
+  <!-- ✅ Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <title>Add Expense</title>
+
+  <style>
+    @import url('https://fonts.cdnfonts.com/css/sf-pro-display');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'SF Pro Display', sans-serif;
+      background: #f9f9f9;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    /* Page title */
+    .page-title {
+      margin: 10px 0 20px;
+      font-weight: 600;
+      font-size: 20px;
+      color: #222;
+    }
+
+    /* Section subtitle */
+    .section-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin: 15px 0 8px;
+      color: #555;
+    }
+
+    /* Inputs */
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      margin: 10px 0;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    /* Button */
+    button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #0055ff, #00bbff);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+
+    /* Split With list */
+    .split-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .split-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      overflow: hidden; /* ✅ keeps avatar inside */
+    }
+
+    .split-item input[type="checkbox"] {
+      flex: 0 0 auto;
+      transform: scale(1.2);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .split-item .avatar {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      overflow: hidden;
+    }
+
+    .split-item span {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 500;
+      color: #222;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    /* Bottom Navigation bar */
+    .nav {
+      height: 60px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: white;
+      border-top: 1px solid #ddd;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #444;
+      font-size: 13px;
+      text-align: center;
+      flex: 1;
+    }
+
+    .nav i {
+      font-size: 18px;
+      display: block;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .nav a.add-btn {
+      flex: none;
+      position: relative;
+      top: -25px;
+      background: linear-gradient(90deg, #0055ff, #00bbff);
+      color: white;
+      font-size: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    .nav a:not(.add-btn) i {
+      margin-top: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      input[type="text"],
+      input[type="number"],
+      button {
+        font-size: 15px;
+        padding: 12px;
+      }
+      .avatar {
+        width: 38px;
+        height: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Title -->
+    <h2 class="page-title">Add Expense</h2>
+
+    <!-- Form -->
+    <form method="post" class="expense-form">
+      <input type="number" step="0.01" name="amount" placeholder="Amount Spent" required>
+      <input type="text" name="description" placeholder="Description" required>
+
+      <p class="section-title">Split With</p>
+      <div class="split-list">
+        {% for u in users %}
+          {% if u.id != user.id %}
+            <div class="split-item">
+              <input type="checkbox" name="split_with" value="{{ u.id }}">
+              <img src="{{ u.avatar }}" class="avatar">
+              <span>{{ u.name }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <button type="submit">Add Expense</button>
+    </form>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="nav">
+    <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i><span>Dashboard</span></a>
+    <a href="{{ url_for('add_expense') }}" class="add-btn"><i class="fas fa-plus"></i></a>
+    <a href="{{ url_for('summary') }}"><i class="fas fa-chart-pie"></i><span>Summary</span></a>
+  </div>
+</body>
+</html>

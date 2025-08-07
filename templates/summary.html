@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- ✅ Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- ✅ App Theme CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <title>Summary</title>
+
+  <style>
+    body {
+      font-family: 'SF Pro Display', sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding-bottom: 70px;
+      color: #222;
+    }
+
+    .page { padding: 20px; }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    /* Settlement Cards */
+    .settlement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .settlement-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .settlement-card img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .settlement-info {
+      flex: 1;
+      font-size: 15px;
+    }
+
+    .settlement-info strong {
+      font-weight: 600;
+    }
+
+    .amount {
+      font-weight: bold;
+      color: #0055ff;
+    }
+
+    /* Bottom Navigation */
+    .nav {
+      height: 60px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: white;
+      border-top: 1px solid #ddd;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+    }
+    .nav a {
+      text-decoration: none;
+      color: #444;
+      font-size: 13px;
+      text-align: center;
+      flex: 1;
+    }
+    .nav i { font-size: 18px; display: block; }
+    .nav a.add-btn {
+      flex: none;
+      position: relative;
+      top: -25px;
+      background: linear-gradient(90deg, #0055ff, #00bbff);
+      color: white;
+      font-size: 24px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <h2 class="page-title"><i class="fas fa-exchange-alt"></i> Settlements</h2>
+
+    <div class="settlement-list">
+      {% for s in settlements %}
+      <div class="settlement-card">
+        <img src="{{ s.giver.avatar }}">
+        <div class="settlement-info">
+          <strong>{{ s.giver.name }}</strong> → <strong>{{ s.receiver.name }}</strong>
+          <div><span class="amount">₹{{ "%.2f"|format(s.amount) }}</span></div>
+          {% if s.timestamp %}
+            <small style="color:#666;">{{ s.timestamp }}</small>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+  <!-- ✅ Bottom Navigation -->
+  <div class="nav">
+    <a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i><span>Dashboard</span></a>
+    <a href="{{ url_for('add_expense') }}" class="add-btn"><i class="fas fa-plus"></i></a>
+    <a href="{{ url_for('summary') }}"><i class="fas fa-chart-pie"></i><span>Summary</span></a>
+  </div>
+</body>
+</html>
